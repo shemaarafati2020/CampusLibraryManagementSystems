@@ -1,0 +1,13 @@
+Swing layout sketch (plain text UML)
+--------------------------------------
+JFrame: LibrarySearchFrame
+  NORTH: JPanel (FlowLayout.LEFT)
+    - JLabel "Search Title:"
+    - JTextField searchField (30 cols)
+    - JButton "Search"
+  CENTER: JScrollPane -> JTable resultsTable
+    columns: ISBN | Title | Author | Available
+Event handling:
+  - JButton ActionListener reads text from searchField
+  - Calls DBHelper.searchBooks(...) or service.searchByTitle(...)
+  - Updates DefaultTableModel with results
